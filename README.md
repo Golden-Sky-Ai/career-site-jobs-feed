@@ -56,6 +56,12 @@ console.log(items);
 
 ---
 
+## Guides
+
+- [Greenhouse Job Board API in Python](guides/greenhouse-job-board-api-python.md)
+
+---
+
 # Career Site Jobs Feed: Greenhouse, Lever, Ashby Jobs API
 
 **Every open job on the career pages of the companies you name, in one clean table.** Give it company names (`stripe`, `palantir`, `ramp`) or career page addresses. It reads their Greenhouse, Lever and Ashby job boards and returns one row per job: title, department, places, remote flag, salary where the company lists one, posted date, the full job text and the company's own apply link. **Companies that are not found, boards that are down and runs with no matching jobs are free: you pay only for jobs returned.**
