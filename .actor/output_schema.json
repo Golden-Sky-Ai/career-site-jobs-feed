@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Career Site Jobs Feed output",
+  "properties": {
+    "jobs": {
+      "type": "string",
+      "title": "Jobs (table)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

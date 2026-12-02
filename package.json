@@ -1,0 +1,12 @@
+{
+  "name": "career-site-jobs-feed",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Every open job on a company's own career page (Greenhouse, Lever, Ashby) as one clean table: salary, remote flag, posted date, original apply link. Empty runs are free.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/main.js", "test": "node tests/run_tests.js" },
+  "dependencies": {
+    "apify": "^3.5.0"
+  }
+}

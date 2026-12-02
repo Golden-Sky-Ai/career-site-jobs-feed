@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "career-site-jobs-feed",
+  "title": "Career Site Jobs Feed: Greenhouse, Lever, Ashby Jobs API",
+  "version": "0.1",
+  "buildTag": "latest",
+  "description": "Every open job on the career pages of the companies you name (Greenhouse, Lever, Ashby) in one clean table: salary, remote flag, posted date, original apply link. Failed and empty runs are free.",
+  "seoTitle": "Career Site Jobs Feed: Greenhouse, Lever, Ashby",
+  "seoDescription": "Get every open job from career pages on Greenhouse, Lever and Ashby. Filter by keyword, place, remote, salary and date. Apply links kept. Pay per job",
+  "categories": ["JOBS", "LEAD_GENERATION", "AGENTS"],
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "usesStandbyMode": false,
+  "changelog": "../CHANGELOG.md"
+}

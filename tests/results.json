@@ -1,0 +1,772 @@
+[
+  {
+    "id": 1,
+    "name": "Greenhouse company by prefix",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.336,
+    "peakRssMb": 85,
+    "rows": 14,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 14
+          }
+        }
+      }
+    },
+    "fetched": 14
+  },
+  {
+    "id": 2,
+    "name": "Lever company by prefix",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.193,
+    "peakRssMb": 0,
+    "rows": 13,
+    "companies": {
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      }
+    },
+    "fetched": 13
+  },
+  {
+    "id": 3,
+    "name": "Ashby company by prefix",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.253,
+    "peakRssMb": 102,
+    "rows": 16,
+    "companies": {
+      "ashby:ramp": {
+        "status": "ok",
+        "boards": {
+          "Ashby": {
+            "status": "ok",
+            "fetched": 16
+          }
+        }
+      }
+    },
+    "fetched": 16
+  },
+  {
+    "id": 4,
+    "name": "Three companies on three systems",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.272,
+    "peakRssMb": 104,
+    "rows": 43,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 14
+          }
+        }
+      },
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      },
+      "ashby:ramp": {
+        "status": "ok",
+        "boards": {
+          "Ashby": {
+            "status": "ok",
+            "fetched": 16
+          }
+        }
+      }
+    },
+    "fetched": 43
+  },
+  {
+    "id": 5,
+    "name": "Career page addresses instead of names",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.236,
+    "peakRssMb": 124,
+    "rows": 43,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 14
+          }
+        }
+      },
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      },
+      "ashby:ramp": {
+        "status": "ok",
+        "boards": {
+          "Ashby": {
+            "status": "ok",
+            "fetched": 16
+          }
+        }
+      }
+    },
+    "fetched": 43
+  },
+  {
+    "id": 6,
+    "name": "Plain name tried on all three, found on Lever only",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.221,
+    "peakRssMb": 117,
+    "rows": 13,
+    "companies": {
+      "palantir": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "not_found",
+            "message": "no job board with this name"
+          },
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          },
+          "Ashby": {
+            "status": "not_found",
+            "message": "no job board with this name"
+          }
+        }
+      }
+    },
+    "fetched": 13
+  },
+  {
+    "id": 7,
+    "name": "Keywords (any of)",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.224,
+    "peakRssMb": 124,
+    "rows": 19,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 14
+          }
+        }
+      },
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      }
+    },
+    "fetched": 27
+  },
+  {
+    "id": 8,
+    "name": "Leave-out words",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.241,
+    "peakRssMb": 120,
+    "rows": 13,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 14
+          }
+        }
+      },
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      },
+      "ashby:ramp": {
+        "status": "ok",
+        "boards": {
+          "Ashby": {
+            "status": "ok",
+            "fetched": 16
+          }
+        }
+      }
+    },
+    "fetched": 43
+  },
+  {
+    "id": 9,
+    "name": "Places",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.236,
+    "peakRssMb": 112,
+    "rows": 5,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 14
+          }
+        }
+      },
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      }
+    },
+    "fetched": 27
+  },
+  {
+    "id": 10,
+    "name": "Remote only",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.222,
+    "peakRssMb": 122,
+    "rows": 17,
+    "companies": {
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      },
+      "ashby:ramp": {
+        "status": "ok",
+        "boards": {
+          "Ashby": {
+            "status": "ok",
+            "fetched": 16
+          }
+        }
+      }
+    },
+    "fetched": 29
+  },
+  {
+    "id": 11,
+    "name": "Lowest yearly salary",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.188,
+    "peakRssMb": 0,
+    "rows": 11,
+    "companies": {
+      "ashby:ramp": {
+        "status": "ok",
+        "boards": {
+          "Ashby": {
+            "status": "ok",
+            "fetched": 16
+          }
+        }
+      }
+    },
+    "fetched": 16
+  },
+  {
+    "id": 12,
+    "name": "Posted within 3 days",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.229,
+    "peakRssMb": 119,
+    "rows": 8,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 14
+          }
+        }
+      },
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      }
+    },
+    "fetched": 27
+  },
+  {
+    "id": 13,
+    "name": "No job text",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.183,
+    "peakRssMb": 0,
+    "rows": 13,
+    "companies": {
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      }
+    },
+    "fetched": 13
+  },
+  {
+    "id": 14,
+    "name": "Most jobs per run",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.219,
+    "peakRssMb": 122,
+    "rows": 5,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 14
+          }
+        }
+      },
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      },
+      "ashby:ramp": {
+        "status": "ok",
+        "boards": {
+          "Ashby": {
+            "status": "ok",
+            "fetched": 16
+          }
+        }
+      }
+    },
+    "fetched": 43
+  },
+  {
+    "id": 15,
+    "name": "Same company listed twice is read once",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.188,
+    "peakRssMb": 0,
+    "rows": 14,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 14
+          }
+        }
+      }
+    },
+    "fetched": 14
+  },
+  {
+    "id": 16,
+    "name": "One company missing, one fine: missing is free",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.227,
+    "peakRssMb": 117,
+    "rows": 13,
+    "companies": {
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      },
+      "greenhouse:nopecorp": {
+        "status": "not_found",
+        "boards": {
+          "Greenhouse": {
+            "status": "not_found",
+            "message": "no job board with this name"
+          }
+        }
+      }
+    },
+    "fetched": 13
+  },
+  {
+    "id": 17,
+    "name": "Contact details removed from job text",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 0.199,
+    "peakRssMb": 0,
+    "rows": 1,
+    "companies": {
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      }
+    },
+    "fetched": 13
+  },
+  {
+    "id": 18,
+    "name": "Slow start: rate limit then fine",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 1.239,
+    "peakRssMb": 114,
+    "rows": 13,
+    "companies": {
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      }
+    },
+    "fetched": 13
+  },
+  {
+    "id": 19,
+    "name": "Greenhouse down for one company, Lever fine",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 3.224,
+    "peakRssMb": 119,
+    "rows": 13,
+    "companies": {
+      "stripe": {
+        "status": "down",
+        "boards": {
+          "Greenhouse": {
+            "status": "down",
+            "message": "answered HTTP 500"
+          },
+          "Lever": {
+            "status": "not_found",
+            "message": "no job board with this name"
+          },
+          "Ashby": {
+            "status": "not_found",
+            "message": "no job board with this name"
+          }
+        }
+      },
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      }
+    },
+    "fetched": 13
+  },
+  {
+    "id": 20,
+    "name": "FAIL: no companies",
+    "pass": true,
+    "problems": [],
+    "exitCode": 1,
+    "seconds": 0.161,
+    "peakRssMb": 0,
+    "rows": 0
+  },
+  {
+    "id": 21,
+    "name": "FAIL: address on a private network is refused",
+    "pass": true,
+    "problems": [],
+    "exitCode": 1,
+    "seconds": 0.172,
+    "peakRssMb": 0,
+    "rows": 0
+  },
+  {
+    "id": 22,
+    "name": "FAIL: unsupported career site address",
+    "pass": true,
+    "problems": [],
+    "exitCode": 1,
+    "seconds": 0.169,
+    "peakRssMb": 0,
+    "rows": 0
+  },
+  {
+    "id": 23,
+    "name": "FAIL: company that does not exist anywhere",
+    "pass": true,
+    "problems": [],
+    "exitCode": 1,
+    "seconds": 0.263,
+    "peakRssMb": 99,
+    "rows": 0,
+    "companies": {
+      "nopecorp": {
+        "status": "not_found",
+        "boards": {
+          "Greenhouse": {
+            "status": "not_found",
+            "message": "no job board with this name"
+          },
+          "Lever": {
+            "status": "not_found",
+            "message": "no job board with this name"
+          },
+          "Ashby": {
+            "status": "not_found",
+            "message": "no job board with this name"
+          }
+        }
+      }
+    },
+    "fetched": 0
+  },
+  {
+    "id": 24,
+    "name": "FAIL: filters match nothing",
+    "pass": true,
+    "problems": [],
+    "exitCode": 1,
+    "seconds": 0.179,
+    "peakRssMb": 0,
+    "rows": 0,
+    "companies": {
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 13
+          }
+        }
+      }
+    },
+    "fetched": 13
+  },
+  {
+    "id": 25,
+    "name": "FAIL: bot check on every board",
+    "pass": true,
+    "problems": [],
+    "exitCode": 1,
+    "seconds": 0.173,
+    "peakRssMb": 0,
+    "rows": 0,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "blocked",
+        "boards": {
+          "Greenhouse": {
+            "status": "blocked",
+            "message": "showed a bot check or refused the request (HTTP 403). Nothing was got around"
+          }
+        }
+      },
+      "lever:palantir": {
+        "status": "blocked",
+        "boards": {
+          "Lever": {
+            "status": "blocked",
+            "message": "showed a bot check or refused the request (HTTP 403). Nothing was got around"
+          }
+        }
+      }
+    },
+    "fetched": 0
+  },
+  {
+    "id": 26,
+    "name": "FAIL: every board down",
+    "pass": true,
+    "problems": [],
+    "exitCode": 1,
+    "seconds": 3.207,
+    "peakRssMb": 120,
+    "rows": 0,
+    "companies": {
+      "ashby:ramp": {
+        "status": "down",
+        "boards": {
+          "Ashby": {
+            "status": "down",
+            "message": "answered HTTP 500"
+          }
+        }
+      }
+    },
+    "fetched": 0
+  },
+  {
+    "id": 27,
+    "name": "FAIL: board sends broken data",
+    "pass": true,
+    "problems": [],
+    "exitCode": 1,
+    "seconds": 0.176,
+    "peakRssMb": 0,
+    "rows": 0,
+    "companies": {
+      "lever:palantir": {
+        "status": "bad_data",
+        "boards": {
+          "Lever": {
+            "status": "bad_data",
+            "message": "did not return valid JSON"
+          }
+        }
+      }
+    },
+    "fetched": 0
+  },
+  {
+    "id": 28,
+    "name": "LIVE: Greenhouse (Stripe)",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 1.324,
+    "peakRssMb": 171,
+    "rows": 10,
+    "companies": {
+      "greenhouse:stripe": {
+        "status": "ok",
+        "boards": {
+          "Greenhouse": {
+            "status": "ok",
+            "fetched": 771
+          }
+        }
+      }
+    },
+    "fetched": 771
+  },
+  {
+    "id": 29,
+    "name": "LIVE: Lever (Palantir) and Ashby (Ramp)",
+    "pass": true,
+    "problems": [],
+    "exitCode": 0,
+    "seconds": 5.373,
+    "peakRssMb": 172,
+    "rows": 30,
+    "companies": {
+      "lever:palantir": {
+        "status": "ok",
+        "boards": {
+          "Lever": {
+            "status": "ok",
+            "fetched": 306
+          }
+        }
+      },
+      "ashby:ramp": {
+        "status": "ok",
+        "boards": {
+          "Ashby": {
+            "status": "ok",
+            "fetched": 180
+          }
+        }
+      }
+    },
+    "fetched": 486
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Apify's default start event: a tiny fee per run (covers the first seconds of compute).",
+    "eventPriceUsd": 0.00005
+  },
+  "job": {
+    "eventTitle": "Job listing returned",
+    "eventDescription": "One open job from a company career page that matched your filters and was saved to the results. Charged only when the job is returned. A company that is not found, a board that is down or blocked, and a run with no matching jobs are free.",
+    "eventTieredPricingUsd": {
+      "FREE": { "tieredEventPriceUsd": 0.003 },
+      "BRONZE": { "tieredEventPriceUsd": 0.003 },
+      "SILVER": { "tieredEventPriceUsd": 0.0026 },
+      "GOLD": { "tieredEventPriceUsd": 0.0022 }
+    }
+  }
+}

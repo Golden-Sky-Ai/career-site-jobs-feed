@@ -1,0 +1,70 @@
+{
+  "title": "Career Site Jobs Feed",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Name the companies whose career pages you want to read, then add filters. You get one row per open job with a link to the company's own listing. You pay only for jobs returned.",
+  "properties": {
+    "companies": {
+      "title": "Companies",
+      "type": "array",
+      "description": "One entry per company. Use the name from its career page address (for jobs.lever.co/palantir that is palantir), or paste the career page address. Add greenhouse:, lever:, lever-eu: or ashby: in front to be exact (for example greenhouse:stripe). A plain name is tried on all three systems.",
+      "editor": "stringList",
+      "prefill": ["greenhouse:stripe", "ashby:ramp"]
+    },
+    "keywords": {
+      "title": "Keywords (any of)",
+      "type": "array",
+      "description": "Keep jobs that mention at least one of these words or phrases in the title, department, team or job text. Leave empty for all jobs.",
+      "editor": "stringList"
+    },
+    "excludeKeywords": {
+      "title": "Leave out (any of)",
+      "type": "array",
+      "description": "Drop jobs with any of these words in the title, department or team.",
+      "editor": "stringList"
+    },
+    "locations": {
+      "title": "Places",
+      "type": "array",
+      "description": "Keep jobs where the location text contains one of these (for example London, New York, Remote). Any of the job's locations counts. Leave empty for all.",
+      "editor": "stringList"
+    },
+    "remoteOnly": {
+      "title": "Remote jobs only",
+      "type": "boolean",
+      "description": "Keep only jobs the company marks as remote. Greenhouse does not mark this, so only jobs with Remote in the location are kept for it.",
+      "default": false
+    },
+    "minSalaryUsd": {
+      "title": "Lowest yearly salary (USD)",
+      "type": "integer",
+      "description": "Only jobs that list a salary in dollars at or above this, counted per year (hourly and monthly pay are converted). 0 means no salary filter. Jobs with no listed dollar salary are dropped when this is above 0.",
+      "default": 0,
+      "minimum": 0
+    },
+    "postedWithinDays": {
+      "title": "Posted within (days)",
+      "type": "integer",
+      "description": "Only jobs first posted in the last N days.",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "maxResults": {
+      "title": "Most jobs per run",
+      "type": "integer",
+      "description": "Newest first. Extra jobs are not returned and not charged.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 5000,
+      "prefill": 50
+    },
+    "includeDescription": {
+      "title": "Include the full job text",
+      "type": "boolean",
+      "description": "Adds the job description as plain text (email addresses and phone numbers removed). Switch off for a smaller table.",
+      "default": true
+    }
+  },
+  "required": ["companies"]
+}

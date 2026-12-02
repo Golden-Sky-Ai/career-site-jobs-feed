@@ -1,0 +1,5 @@
+[
+  { "companies": ["greenhouse:stripe"], "keywords": ["engineer"], "maxResults": 20 },
+  { "companies": ["lever:palantir", "ashby:ramp"], "maxResults": 100, "postedWithinDays": 90 },
+  { "companies": ["greenhouse:stripe", "lever:palantir", "ashby:ramp"], "postedWithinDays": 365, "maxResults": 500, "includeDescription": true }
+]
