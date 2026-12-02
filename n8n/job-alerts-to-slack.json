@@ -1,0 +1,236 @@
+{
+  "name": "Daily job alerts from company career pages to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily job alerts from company career pages to Slack\n\nEvery morning this workflow checks the career pages of the companies you choose and posts the jobs they opened in the last day to a Slack channel, grouped by company, with location, salary where the company lists one, and the apply link.\n\nIt reads the public Greenhouse, Lever and Ashby job boards through the [Career Site Jobs Feed](https://apify.com/goldensky_api/career-site-jobs-feed) Actor on Apify, so one list can mix companies on all three systems and every job comes back in the same format.\n\n### How it works\n1. **Schedule** runs it each morning.\n2. **Companies to watch** holds your list and filters.\n3. **Get new jobs** runs the Actor and waits for the rows.\n4. **Format message** groups jobs by company. On a day with nothing new it stops, so the channel stays quiet.\n5. **Post to Slack** sends one message.\n\n### Setup\n1. Create a free Apify account and copy your API token (Settings, API and Integrations).\n2. In **Get new jobs**, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Connect your Slack credential and pick the channel in **Post to Slack**.\n4. Edit the companies in **Companies to watch**: a name from the career page address (`stripe`), or `greenhouse:`, `lever:` or `ashby:` in front to be exact.\n\n### Customization\nAdd keywords, change `postedWithinDays`, or swap Slack for email, Teams or Google Sheets. Cost: about $0.003 per job returned; days with no jobs are free.",
+        "height": 760,
+        "width": 520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -880,
+        -260
+      ],
+      "id": "overview",
+      "name": "Overview"
+    },
+    {
+      "parameters": {
+        "content": "### Your list\nCompanies, keywords and how many days back. One list can mix Greenhouse, Lever and Ashby companies.",
+        "height": 300,
+        "width": 380,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -160
+      ],
+      "id": "note:-input",
+      "name": "Note: input"
+    },
+    {
+      "parameters": {
+        "content": "### Get the jobs\nRuns the Actor and returns one row per job. A day with no match comes back as a failed run, which is expected.",
+        "height": 300,
+        "width": 380,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        -160
+      ],
+      "id": "note:-fetch",
+      "name": "Note: fetch"
+    },
+    {
+      "parameters": {
+        "content": "### One Slack message\nGrouped by company, up to 15 jobs each, nothing sent on quiet days.",
+        "height": 300,
+        "width": 440,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        540,
+        -160
+      ],
+      "id": "note:-send",
+      "name": "Note: send"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -200,
+        0
+      ],
+      "id": "schedule",
+      "name": "Every morning at 8"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "companies",
+              "value": "={{ ['greenhouse:stripe', 'ashby:ramp', 'lever:palantir'] }}",
+              "type": "array"
+            },
+            {
+              "id": "a2",
+              "name": "keywords",
+              "value": "={{ [] }}",
+              "type": "array"
+            },
+            {
+              "id": "a3",
+              "name": "postedWithinDays",
+              "value": 1,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "companies",
+      "name": "Companies to watch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/goldensky_api~career-site-jobs-feed/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ companies: $json.companies, keywords: $json.keywords, postedWithinDays: $json.postedWithinDays, maxResults: 200, includeDescription: false }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "fetch",
+      "name": "Get new jobs (Apify)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn the job rows into one Slack message, grouped by company.\nconst rows = $input.all().map(i => i.json);\n// \"run-failed\" means no job matched today (the Actor fails on purpose so an empty day is never mistaken for success).\nconst err = rows.map(r => r.error).find(e => e && e.type !== 'run-failed');\nif (err) throw new Error(`Apify: ${err.type}: ${err.message}`);\nconst jobs = rows.filter(r => r.title && r.url);\nif (!jobs.length) return [];   // nothing new: no message\n\nconst byCompany = {};\nfor (const j of jobs) (byCompany[j.company] ??= []).push(j);\n\nconst lines = [];\nfor (const [company, list] of Object.entries(byCompany)) {\n  lines.push(`*${company}* (${list.length})`);\n  for (const j of list.slice(0, 15)) {\n    const pay = j.salaryMin\n      ? ` | ${j.salaryCurrency} ${j.salaryMin.toLocaleString()}${j.salaryMax && j.salaryMax !== j.salaryMin ? ' to ' + j.salaryMax.toLocaleString() : ''} ${j.salaryPeriod}`\n      : '';\n    lines.push(`- <${j.applyUrl || j.url}|${j.title}> | ${j.location || 'location not listed'}${pay}`);\n  }\n  if (list.length > 15) lines.push(`  ...and ${list.length - 15} more`);\n}\nconst total = jobs.length;\nreturn [{ json: { text: `${total} new job${total === 1 ? '' : 's'} at the companies you watch:\\n\\n${lines.join('\\n')}`, jobs: total } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "format",
+      "name": "Format message"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#jobs",
+          "mode": "name"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "unfurl_links": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        660,
+        0
+      ],
+      "id": "slack",
+      "name": "Post to Slack",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "connections": {
+    "Every morning at 8": {
+      "main": [
+        [
+          {
+            "node": "Companies to watch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Companies to watch": {
+      "main": [
+        [
+          {
+            "node": "Get new jobs (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get new jobs (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Format message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format message": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
