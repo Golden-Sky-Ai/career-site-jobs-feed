@@ -1,65 +1,81 @@
 {
-  "name": "Daily job alerts from company career pages to Slack",
+  "name": "Score new jobs from Greenhouse, Lever and Ashby against your profile with AI, log to Sheets and alert Slack",
   "nodes": [
     {
       "parameters": {
-        "content": "## Daily job alerts from company career pages to Slack\n\nEvery morning this workflow checks the career pages of the companies you choose and posts the jobs they opened in the last day to a Slack channel, grouped by company, with location, salary where the company lists one, and the apply link.\n\nIt reads the public Greenhouse, Lever and Ashby job boards through the [Career Site Jobs Feed](https://apify.com/goldensky_api/career-site-jobs-feed) Actor on Apify, so one list can mix companies on all three systems and every job comes back in the same format.\n\n### How it works\n1. **Schedule** runs it each morning.\n2. **Companies to watch** holds your list and filters.\n3. **Get new jobs** runs the Actor and waits for the rows.\n4. **Format message** groups jobs by company. On a day with nothing new it stops, so the channel stays quiet.\n5. **Post to Slack** sends one message.\n\n### Setup\n1. Create a free Apify account and copy your API token (Settings, API and Integrations).\n2. In **Get new jobs**, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Connect your Slack credential and pick the channel in **Post to Slack**.\n4. Edit the companies in **Companies to watch**: a name from the career page address (`stripe`), or `greenhouse:`, `lever:` or `ashby:` in front to be exact.\n\n### Customization\nAdd keywords, change `postedWithinDays`, or swap Slack for email, Teams or Google Sheets. Cost: about $0.003 per job returned; days with no jobs are free.",
-        "height": 760,
-        "width": 520
+        "content": "## Score new jobs from Greenhouse, Lever and Ashby against your profile with AI\n\n**Who it's for:** anyone job hunting at specific companies, and recruiters or career coaches watching target employers for a candidate.\n\nEvery morning this workflow reads the career pages of the companies you list, keeps only jobs it has not shown you before, has an AI model score each one against your profile from 0 to 100 with a one-line reason, logs the good matches to Google Sheets and posts them to Slack, best first.\n\nJobs come from the public Greenhouse, Lever and Ashby job boards through the [Career Site Jobs Feed](https://apify.com/goldensky_api/career-site-jobs-feed) Actor on Apify, so one list can mix companies on all three systems and every job arrives in the same shape, with the full job text for the AI to read.\n\n### How it works\n1. **Schedule** runs it at 8 every morning.\n2. **Your search and profile** holds the companies, filters, your profile and the lowest score worth seeing.\n3. **Get jobs (Apify)** returns one row per open job, with its description.\n4. **Keep jobs, stop on errors** passes real jobs on and fails loudly on a real error.\n5. **Skip jobs already seen** remembers every job link from earlier runs, so nothing is scored or sent twice.\n6. **Score each job (AI)** reads the job against your profile and returns a score and a reason.\n7. **Add score to job** joins the score back onto the job, then **Good matches only** drops anything under your minimum.\n8. **Log to Google Sheets** adds a row per match; **Build Slack digest** and **Post to Slack** send one message, highest score first. Quiet days send nothing.\n\n### Set up steps (about 10 minutes)\n1. Make a free Apify account and copy your API token (Settings, API and Integrations).\n2. In **Get jobs (Apify)**, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Add your OpenAI credential to **OpenAI Chat Model** (or swap in any chat model node).\n4. Make a Google Sheet with the headers `Found, Score, Title, Company, Location, Salary, Why, Link`, connect it in **Log to Google Sheets**.\n5. Connect Slack and pick the channel in **Post to Slack**.\n6. Edit **Your search and profile**: your companies (`stripe`, or `greenhouse:stripe` to be exact), keywords, places and a few honest lines about what you want and don't want.\n\n### Requirements\nApify account (the free monthly credit covers a typical daily list), OpenAI API key, Google Sheets and Slack.\n\n### Customization\nChange the minimum score, tighten keywords to cut AI calls, send to email or Teams instead of Slack, or point several copies at different profiles. Cost: about $0.003 per job returned by Apify plus one small AI call per new job.",
+        "height": 1180,
+        "width": 600
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -880,
-        -260
+        -1220,
+        -360
       ],
       "id": "overview",
       "name": "Overview"
     },
     {
       "parameters": {
-        "content": "### Your list\nCompanies, keywords and how many days back. One list can mix Greenhouse, Lever and Ashby companies.",
-        "height": 300,
-        "width": 380,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -260,
-        -160
-      ],
-      "id": "note:-input",
-      "name": "Note: input"
-    },
-    {
-      "parameters": {
-        "content": "### Get the jobs\nRuns the Actor and returns one row per job. A day with no match comes back as a failed run, which is expected.",
-        "height": 300,
-        "width": 380,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        140,
-        -160
-      ],
-      "id": "note:-fetch",
-      "name": "Note: fetch"
-    },
-    {
-      "parameters": {
-        "content": "### One Slack message\nGrouped by company, up to 15 jobs each, nothing sent on quiet days.",
-        "height": 300,
+        "content": "### 1. Your search\nCompanies, keywords, places, how many days back, your profile and the lowest score you want to see. The profile is plain text: what you do, what you want, what you don't.",
+        "height": 520,
         "width": 440,
         "color": 7
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        540,
-        -160
+        -460,
+        -200
+      ],
+      "id": "note:-search",
+      "name": "Note: search"
+    },
+    {
+      "parameters": {
+        "content": "### 2. New jobs only\nThe Actor returns one row per open job with its full text. A day with no match comes back as a failed run, which is expected and sends nothing. **Skip jobs already seen** keeps a history of job links, so a job is scored once even when it stays open for weeks.",
+        "height": 520,
+        "width": 680,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -200
+      ],
+      "id": "note:-fetch",
+      "name": "Note: fetch"
+    },
+    {
+      "parameters": {
+        "content": "### 3. AI match score\nEach new job is read against your profile and scored 0 to 100 with a one-line reason. 90+ apply today, 70 to 89 worth a look, under 40 a poor fit. A job that breaks a stated deal-breaker scores under 30. The score is joined back onto the job by position.",
+        "height": 720,
+        "width": 760,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        700,
+        -200
+      ],
+      "id": "note:-score",
+      "name": "Note: score"
+    },
+    {
+      "parameters": {
+        "content": "### 4. Log and alert\nEvery match goes to your Google Sheet so you can track applications. Slack gets one digest per morning, highest score first, with salary where the company lists one.",
+        "height": 720,
+        "width": 520,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1480,
+        -200
       ],
       "id": "note:-send",
       "name": "Note: send"
@@ -78,10 +94,10 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        -200,
-        0
+        -400,
+        100
       ],
-      "id": "schedule",
+      "id": "every-morning-at-8",
       "name": "Every morning at 8"
     },
     {
@@ -91,19 +107,37 @@
             {
               "id": "a1",
               "name": "companies",
-              "value": "={{ ['greenhouse:stripe', 'ashby:ramp', 'lever:palantir'] }}",
+              "value": "={{ ['greenhouse:stripe', 'greenhouse:airbnb', 'ashby:ramp', 'ashby:notion', 'lever:palantir'] }}",
               "type": "array"
             },
             {
               "id": "a2",
               "name": "keywords",
-              "value": "={{ [] }}",
+              "value": "={{ ['backend', 'software engineer', 'infrastructure', 'platform'] }}",
               "type": "array"
             },
             {
               "id": "a3",
+              "name": "locations",
+              "value": "={{ [] }}",
+              "type": "array"
+            },
+            {
+              "id": "a4",
               "name": "postedWithinDays",
-              "value": 1,
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "a5",
+              "name": "profile",
+              "value": "Senior backend engineer with 7 years in payments and fintech. Strong in Go, Python and Java, distributed systems, APIs and data pipelines. Looking for a senior or staff individual contributor role, remote in the US or based in New York or San Francisco. Not interested in people-management roles, frontend-only or mobile roles, or sales engineering.",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "minScore",
+              "value": 70,
               "type": "number"
             }
           ]
@@ -113,11 +147,11 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        0,
-        0
+        -180,
+        100
       ],
-      "id": "companies",
-      "name": "Companies to watch"
+      "id": "your-search-and-profile",
+      "name": "Your search and profile"
     },
     {
       "parameters": {
@@ -127,7 +161,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ companies: $json.companies, keywords: $json.keywords, postedWithinDays: $json.postedWithinDays, maxResults: 200, includeDescription: false }) }}",
+        "jsonBody": "={{ JSON.stringify({ companies: $json.companies, keywords: $json.keywords, locations: $json.locations, postedWithinDays: $json.postedWithinDays, maxResults: 40, includeDescription: true }) }}",
         "options": {
           "response": {
             "response": {
@@ -140,24 +174,269 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        220,
-        0
+        40,
+        100
       ],
-      "id": "fetch",
-      "name": "Get new jobs (Apify)"
+      "id": "get-jobs-apify",
+      "name": "Get jobs (Apify)"
     },
     {
       "parameters": {
-        "jsCode": "// Turn the job rows into one Slack message, grouped by company.\nconst rows = $input.all().map(i => i.json);\n// \"run-failed\" means no job matched today (the Actor fails on purpose so an empty day is never mistaken for success).\nconst err = rows.map(r => r.error).find(e => e && e.type !== 'run-failed');\nif (err) throw new Error(`Apify: ${err.type}: ${err.message}`);\nconst jobs = rows.filter(r => r.title && r.url);\nif (!jobs.length) return [];   // nothing new: no message\n\nconst byCompany = {};\nfor (const j of jobs) (byCompany[j.company] ??= []).push(j);\n\nconst lines = [];\nfor (const [company, list] of Object.entries(byCompany)) {\n  lines.push(`*${company}* (${list.length})`);\n  for (const j of list.slice(0, 15)) {\n    const pay = j.salaryMin\n      ? ` | ${j.salaryCurrency} ${j.salaryMin.toLocaleString()}${j.salaryMax && j.salaryMax !== j.salaryMin ? ' to ' + j.salaryMax.toLocaleString() : ''} ${j.salaryPeriod}`\n      : '';\n    lines.push(`- <${j.applyUrl || j.url}|${j.title}> | ${j.location || 'location not listed'}${pay}`);\n  }\n  if (list.length > 15) lines.push(`  ...and ${list.length - 15} more`);\n}\nconst total = jobs.length;\nreturn [{ json: { text: `${total} new job${total === 1 ? '' : 's'} at the companies you watch:\\n\\n${lines.join('\\n')}`, jobs: total } }];\n"
+        "jsCode": "// One row per job comes back. \"run-failed\" means nothing matched today (the Actor fails on purpose\n// so an empty day is never mistaken for success); any other error stops the workflow so you see it.\nconst rows = $input.all().map(i => i.json);\nconst err = rows.map(r => r.error).find(e => e && e.type !== 'run-failed');\nif (err) throw new Error(`Apify: ${err.type}: ${err.message}`);\nreturn rows.filter(r => r.title && r.url).map(json => ({ json }));"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        440,
+        260,
+        100
+      ],
+      "id": "keep-jobs,-stop-on-errors",
+      "name": "Keep jobs, stop on errors"
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsRepeatedInPreviousExecutions",
+        "logic": "removeItemsWithAlreadySeenKeyValues",
+        "dedupeValue": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        480,
+        100
+      ],
+      "id": "skip-jobs-already-seen",
+      "name": "Skip jobs already seen"
+    },
+    {
+      "parameters": {
+        "text": "=Candidate profile:\n{{ $('Your search and profile').first().json.profile }}\n\nJob:\nTitle: {{ $json.title }}\nCompany: {{ $json.company }}\nLocation: {{ $json.location || 'not listed' }}\nDepartment: {{ $json.department || 'not listed' }}\nSalary: {{ $json.salaryMin ? $json.salaryCurrency + ' ' + $json.salaryMin + (($json.salaryMax && $json.salaryMax !== $json.salaryMin) ? ' to ' + $json.salaryMax : '') + ' ' + ($json.salaryPeriod || '') : 'not listed' }}\n\nJob description:\n{{ ($json.description || '').slice(0, 6000) }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "score",
+              "type": "number",
+              "description": "How well this job fits the candidate, 0 to 100. 90+ apply today, 70-89 strong fit, 40-69 partial fit, under 40 poor fit. If the job breaks something the candidate says they do not want, score under 30.",
+              "required": true
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "description": "One sentence naming the deciding factors, using only facts from the job text.",
+              "required": true
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "You are an experienced recruiter scoring job fit for one candidate. Judge only from the job text and the profile; never invent facts about the job. Be strict: most jobs are not a strong fit."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        800,
+        240
+      ],
+      "id": "score-each-job-ai",
+      "name": "Score each job (AI)"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        800,
+        440
+      ],
+      "id": "openai-chat-model",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        1100,
+        100
+      ],
+      "id": "add-score-to-job",
+      "name": "Add score to job"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.output.score }}",
+              "rightValue": "={{ $('Your search and profile').first().json.minScore }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1300,
+        100
+      ],
+      "id": "good-matches-only",
+      "name": "Good matches only"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Found": "={{ $now.toISODate() }}",
+            "Score": "={{ $json.output.score }}",
+            "Title": "={{ $json.title }}",
+            "Company": "={{ $json.company }}",
+            "Location": "={{ $json.location || '' }}",
+            "Salary": "={{ $json.salaryMin ? $json.salaryCurrency + ' ' + $json.salaryMin + (($json.salaryMax && $json.salaryMax !== $json.salaryMin) ? ' to ' + $json.salaryMax : '') + ' ' + ($json.salaryPeriod || '') : '' }}",
+            "Why": "={{ $json.output.reason }}",
+            "Link": "={{ $json.applyUrl || $json.url }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Found",
+              "displayName": "Found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Why",
+              "displayName": "Why",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Link",
+              "displayName": "Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1560,
         0
       ],
-      "id": "format",
-      "name": "Format message"
+      "id": "log-to-google-sheets",
+      "name": "Log to Google Sheets"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One message, best match first. Nothing reaches this node on a day with no good match.\nconst jobs = $input.all().map(i => i.json).sort((a, b) => b.output.score - a.output.score);\nif (!jobs.length) return [];\nconst pay = j => j.salaryMin\n  ? ` | ${j.salaryCurrency} ${j.salaryMin.toLocaleString()}${j.salaryMax && j.salaryMax !== j.salaryMin ? ' to ' + j.salaryMax.toLocaleString() : ''} ${j.salaryPeriod || ''}`\n  : '';\nconst lines = jobs.slice(0, 20).map(j =>\n  `*${j.output.score}* <${j.applyUrl || j.url}|${j.title}> at ${j.company}\\n${j.location || 'Location not listed'}${pay(j)}\\n_${j.output.reason}_`);\nconst more = jobs.length > 20 ? `\\n\\n...and ${jobs.length - 20} more in your sheet.` : '';\nconst min = $('Your search and profile').first().json.minScore;\nreturn [{ json: { text: `${jobs.length} new job${jobs.length === 1 ? '' : 's'} scoring ${min}+ for your profile:\\n\\n${lines.join('\\n\\n')}${more}`, jobs: jobs.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        260
+      ],
+      "id": "build-slack-digest",
+      "name": "Build Slack digest"
     },
     {
       "parameters": {
@@ -175,12 +454,11 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        660,
-        0
+        1780,
+        260
       ],
-      "id": "slack",
-      "name": "Post to Slack",
-      "webhookId": "00000000-0000-0000-0000-000000000000"
+      "id": "post-to-slack",
+      "name": "Post to Slack"
     }
   ],
   "connections": {
@@ -188,36 +466,112 @@
       "main": [
         [
           {
-            "node": "Companies to watch",
+            "node": "Your search and profile",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Companies to watch": {
+    "Your search and profile": {
       "main": [
         [
           {
-            "node": "Get new jobs (Apify)",
+            "node": "Get jobs (Apify)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Get new jobs (Apify)": {
+    "Get jobs (Apify)": {
       "main": [
         [
           {
-            "node": "Format message",
+            "node": "Keep jobs, stop on errors",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Format message": {
+    "Keep jobs, stop on errors": {
+      "main": [
+        [
+          {
+            "node": "Skip jobs already seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip jobs already seen": {
+      "main": [
+        [
+          {
+            "node": "Score each job (AI)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add score to job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Score each job (AI)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score each job (AI)": {
+      "main": [
+        [
+          {
+            "node": "Add score to job",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Add score to job": {
+      "main": [
+        [
+          {
+            "node": "Good matches only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Good matches only": {
+      "main": [
+        [
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build Slack digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Slack digest": {
       "main": [
         [
           {
@@ -229,8 +583,8 @@
       ]
     }
   },
+  "pinData": {},
   "settings": {
     "executionOrder": "v1"
-  },
-  "pinData": {}
+  }
 }

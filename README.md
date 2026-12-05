@@ -59,6 +59,7 @@ console.log(items);
 ## Guides
 
 - [Greenhouse Job Board API in Python](guides/greenhouse-job-board-api-python.md)
+- [Lever Postings API Example: Read a Company's Jobs as One Table](guides/lever-postings-api-example.md)
 
 ---
 
