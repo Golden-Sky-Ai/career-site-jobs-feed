@@ -61,6 +61,7 @@ console.log(items);
 - [Ashby Jobs API: get open roles and salary for companies hiring on Ashby](guides/ashby-jobs-api.md)
 - [Greenhouse Job Board API in Python](guides/greenhouse-job-board-api-python.md)
 - [Lever Postings API Example: Read a Company's Jobs as One Table](guides/lever-postings-api-example.md)
+- [Track New Job Postings at Companies](guides/track-new-job-postings-at-companies.md)
 
 ---
 
