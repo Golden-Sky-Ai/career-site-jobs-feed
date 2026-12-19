@@ -59,6 +59,7 @@ console.log(items);
 ## Guides
 
 - [Ashby Jobs API: get open roles and salary for companies hiring on Ashby](guides/ashby-jobs-api.md)
+- [Export Company Jobs to Google Sheets](guides/export-company-jobs-to-google-sheets.md)
 - [Greenhouse Job Board API in Python](guides/greenhouse-job-board-api-python.md)
 - [Lever Postings API Example: Read a Company's Jobs as One Table](guides/lever-postings-api-example.md)
 - [Remote Jobs With Salary API: Filter Company Career Pages by Pay](guides/remote-jobs-with-salary-api.md)
